@@ -4,7 +4,6 @@ import Container from "react-bootstrap/Container";
 import Navbar from "react-bootstrap/Navbar";
 import Button from "react-bootstrap/Button";
 import logo from "../images/OMlogo.jpg";
-import logoMobile from "../images/Omobile.webp";
 
 const Footer = () => {
   return (
@@ -34,11 +33,6 @@ const Footer = () => {
               </Button>
             </a>
             <Nav href="#">
-              <source
-                src-set={logoMobile}
-                alt="mobile logo"
-                media="(min-width: 800px)"
-              />
               <img src={logo} alt="OM logo" width="40" height="40" />
             </Nav>
           </Nav>

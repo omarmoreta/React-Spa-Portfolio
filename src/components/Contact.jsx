@@ -38,12 +38,10 @@ const Contact = () => {
   return (
     <div>
       <Card className="card" style={{ border: "none" }}>
-        <source
-          src-set={mobileContact}
-          alt="mobile banner"
-          media="(min-width: 800px)"
-        />
-        <img src={contact} alt="contact banner" />
+        <picture>
+          <source srcSet={mobileContact} type="image/webp" />
+          <img src={contact} alt="contact banner" width="1200" height="420" />
+        </picture>
         <Card.ImgOverlay>
           <Card.Title>
             <h1 id="contactME">Contact Me</h1>
