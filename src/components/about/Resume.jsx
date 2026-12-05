@@ -3,11 +3,21 @@ import Button from "react-bootstrap/Button";
 import Card from "react-bootstrap/Card";
 import Container from "react-bootstrap/Container";
 import resume from "../../videos/Resume.mp4";
+import resumePoster from "../../images/posters/resume.webp";
 
 const Resume = () => {
   return (
     <Container className="m-0 p-0">
-      <video width="370" height="auto" autoPlay loop muted playsInline>
+      <video
+        width="370"
+        height="208"
+        poster={resumePoster}
+        preload="metadata"
+        autoPlay
+        loop
+        muted
+        playsInline
+      >
         <source src={resume} type="video/mp4" />
         Your browser does not support the video.
       </video>

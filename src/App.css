@@ -73,3 +73,9 @@ a:not(.btn) {
   height: 1px;
   overflow: hidden;
 }
+
+img,
+video {
+  max-width: 100%;
+  height: auto;
+}

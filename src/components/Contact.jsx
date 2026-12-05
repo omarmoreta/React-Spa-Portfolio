@@ -40,7 +40,14 @@ const Contact = () => {
       <Card className="card" style={{ border: "none" }}>
         <picture>
           <source srcSet={mobileContact} type="image/webp" />
-          <img src={contact} alt="contact banner" width="1200" height="420" />
+          <img
+            src={contact}
+            alt="contact banner"
+            width="1200"
+            height="420"
+            className="card-img"
+            style={{ height: "auto" }}
+          />
         </picture>
         <Card.ImgOverlay>
           <Card.Title>

@@ -3,11 +3,21 @@ import Button from "react-bootstrap/Button";
 import Card from "react-bootstrap/Card";
 import Container from "react-bootstrap/Container";
 import about from "../../videos/about.mp4";
+import aboutPoster from "../../images/posters/about.webp";
 
 const Experience = () => {
   return (
     <Container className="m-0 p-0">
-      <video width="370" height="auto" autoPlay loop muted playsInline>
+      <video
+        width="370"
+        height="208"
+        poster={aboutPoster}
+        preload="metadata"
+        autoPlay
+        loop
+        muted
+        playsInline
+      >
         <source src={about} type="video/mp4" />
         Your browser does not support the video.
       </video>

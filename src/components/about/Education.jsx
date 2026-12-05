@@ -3,11 +3,21 @@ import Button from "react-bootstrap/Button";
 import Card from "react-bootstrap/Card";
 import Container from "react-bootstrap/Container";
 import njit from "../../videos/NJIT.mp4";
+import njitPoster from "../../images/posters/njit.webp";
 
 const Education = () => {
   return (
     <Container className="m-0 p-0">
-      <video width="370" height="auto" autoPlay loop muted playsInline>
+      <video
+        width="370"
+        height="208"
+        poster={njitPoster}
+        preload="metadata"
+        autoPlay
+        loop
+        muted
+        playsInline
+      >
         <source src={njit} type="video/mp4" />
         Your browser does not support the video.
       </video>
