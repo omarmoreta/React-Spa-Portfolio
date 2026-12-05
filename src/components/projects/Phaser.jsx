@@ -3,11 +3,21 @@ import Button from "react-bootstrap/Button";
 import Container from "react-bootstrap/Container";
 import Card from "react-bootstrap/Card";
 import phaser from "../../videos/PhaserGame.mp4";
+import phaserPoster from "../../images/posters/phaser.webp";
 
 const Phaser = () => {
   return (
     <Container className="m-0 p-0">
-      <video width="370" height="auto" autoPlay loop muted playsInline>
+      <video
+        width="370"
+        height="208"
+        poster={phaserPoster}
+        preload="metadata"
+        autoPlay
+        loop
+        muted
+        playsInline
+      >
         <source src={phaser} type="video/mp4" />
         Your browser does not support the video.
       </video>

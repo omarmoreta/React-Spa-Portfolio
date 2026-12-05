@@ -3,11 +3,21 @@ import Button from "react-bootstrap/Button";
 import Container from "react-bootstrap/Container";
 import Card from "react-bootstrap/Card";
 import blackjack from "../../videos/BlackJack.mp4";
+import blackjackPoster from "../../images/posters/blackjack.webp";
 
 const Blackjack = () => {
   return (
     <Container className="m-0 p-0">
-      <video width="370" height="auto" autoPlay loop muted playsInline>
+      <video
+        width="370"
+        height="208"
+        poster={blackjackPoster}
+        preload="metadata"
+        autoPlay
+        loop
+        muted
+        playsInline
+      >
         <source src={blackjack} type="video/mp4" />
         Your browser does not support the video.
       </video>
