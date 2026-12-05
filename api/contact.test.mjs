@@ -59,7 +59,6 @@ describe("handleContact", () => {
     const [url, init] = fetchImpl.mock.calls[0];
     expect(url).toBe("https://api.resend.com/emails");
     expect(init.headers.Authorization).toBe("Bearer re_test");
-    expect(init.signal).toBeInstanceOf(AbortSignal);
     const sent = JSON.parse(init.body);
     expect(sent).toMatchObject({
       to: ["me@example.com"],
@@ -179,6 +178,28 @@ describe("handleContact", () => {
       fetchImpl: vi.fn().mockRejectedValue(new Error("down")),
     });
     expect(down.status).toBe(502);
+  });
+
+  test("aborts a hung Resend request after 8s and returns 502", async () => {
+    const controller = new AbortController();
+    const timeoutSpy = vi.spyOn(AbortSignal, "timeout").mockReturnValue(controller.signal);
+    const fetchImpl = vi.fn(
+      (_url, { signal }) =>
+        new Promise((_resolve, reject) => {
+          signal.addEventListener("abort", () => reject(signal.reason));
+        })
+    );
+
+    const pending = handleContact(post(valid), { env, fetchImpl });
+    expect(timeoutSpy).toHaveBeenCalledWith(8000);
+    expect(fetchImpl.mock.calls[0][1].signal).toBe(controller.signal);
+
+    controller.abort(new DOMException("timed out", "TimeoutError"));
+    const res = await pending;
+    expect(res.status).toBe(502);
+    expect(res.body).toEqual({ error: "Could not reach the email service" });
+
+    timeoutSpy.mockRestore();
   });
 });
 
