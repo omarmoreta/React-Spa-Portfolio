@@ -27,6 +27,16 @@ const isRateLimited = (key, now) => {
 
 export const resetRateLimit = () => hits.clear();
 
+// Browsers always send Origin on cross-origin and same-origin POSTs; require it to match the host.
+export function isSameOrigin(origin, host) {
+  if (!origin || !host) return false;
+  try {
+    return new URL(origin).host === host;
+  } catch {
+    return false;
+  }
+}
+
 export function validate(body) {
   const field = (key) => (typeof body[key] === "string" ? body[key] : "");
   const name = singleLine(field("name"));
@@ -44,11 +54,14 @@ export function validate(body) {
 }
 
 export async function handleContact(
-  { method, body, ip = "unknown" },
+  { method, body, ip = "unknown", origin, host },
   { env = process.env, fetchImpl = fetch, now = Date.now() } = {}
 ) {
   if (method !== "POST") {
     return { status: 405, headers: { Allow: "POST" }, body: { error: "Method not allowed" } };
+  }
+  if (!isSameOrigin(origin, host)) {
+    return { status: 403, body: { error: "Forbidden" } };
   }
   if (typeof body !== "object" || body === null) {
     return { status: 400, body: { error: "Invalid request" } };
@@ -106,7 +119,14 @@ export async function handleContact(
 export default async function handler(req, res) {
   const forwarded = req.headers["x-forwarded-for"];
   const ip = (Array.isArray(forwarded) ? forwarded[0] : forwarded)?.split(",")[0].trim();
-  const result = await handleContact({ method: req.method, body: req.body, ip });
+  const host = req.headers["x-forwarded-host"] ?? req.headers.host;
+  const result = await handleContact({
+    method: req.method,
+    body: req.body,
+    ip,
+    origin: req.headers.origin,
+    host,
+  });
   for (const [key, value] of Object.entries(result.headers ?? {})) res.setHeader(key, value);
   res.setHeader("Cache-Control", "no-store");
   res.status(result.status).json(result.body);

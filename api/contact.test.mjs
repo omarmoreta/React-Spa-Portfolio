@@ -18,7 +18,13 @@ const valid = {
   message: "Hello there",
 };
 const okFetch = () => vi.fn().mockResolvedValue({ ok: true });
-const post = (body, extra = {}) => ({ method: "POST", body, ...extra });
+const post = (body, extra = {}) => ({
+  method: "POST",
+  body,
+  origin: "https://site.example",
+  host: "site.example",
+  ...extra,
+});
 
 beforeEach(() => resetRateLimit());
 
@@ -27,6 +33,18 @@ describe("handleContact", () => {
     const res = await handleContact({ method: "GET" }, { env });
     expect(res.status).toBe(405);
     expect(res.headers.Allow).toBe("POST");
+  });
+
+  test.each([
+    ["no Origin header", { origin: undefined }],
+    ["no Host header", { host: undefined }],
+    ["a different origin", { origin: "https://evil.example" }],
+    ["a malformed origin", { origin: "not a url" }],
+  ])("rejects a request with %s", async (_, extra) => {
+    const fetchImpl = okFetch();
+    const res = await handleContact(post(valid, extra), { env, fetchImpl });
+    expect(res.status).toBe(403);
+    expect(fetchImpl).not.toHaveBeenCalled();
   });
 
   test.each([undefined, null, "text"])("rejects a non-object body (%s)", async (body) => {
@@ -190,8 +208,24 @@ describe("handler", () => {
   test("handles an array forwarded header and a missing one", async () => {
     for (const headers of [{ "x-forwarded-for": ["8.8.8.8"] }, {}]) {
       const res = makeRes();
-      await handler({ method: "POST", headers, body: null }, res);
+      await handler(
+        { method: "POST", headers: { ...headers, host: "site.example", origin: "https://site.example" }, body: null },
+        res
+      );
       expect(res.code).toBe(400);
     }
+  });
+
+  test("prefers x-forwarded-host over host when matching the origin", async () => {
+    const res = makeRes();
+    await handler(
+      {
+        method: "POST",
+        headers: { host: "internal", "x-forwarded-host": "site.example", origin: "https://site.example" },
+        body: null,
+      },
+      res
+    );
+    expect(res.code).toBe(400);
   });
 });
