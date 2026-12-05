@@ -1,6 +1,4 @@
 import React from "react";
-import { HashLink } from "react-router-hash-link";
-import { BrowserRouter } from "react-router-dom";
 import Button from "react-bootstrap/Button";
 import Card from "react-bootstrap/Card";
 import Container from "react-bootstrap/Container";
@@ -20,13 +18,11 @@ const Resume = () => {
             If you would like a copy of my resume, please click request and fill
             out form and I will get back to you as soon as possible.
           </Card.Text>
-          <BrowserRouter>
-            <HashLink smooth to="#contactME" style={{ textDecoration: "none" }}>
-              <Button size="lg" variant="secondary">
-                Request
-              </Button>
-            </HashLink>
-          </BrowserRouter>
+          <a href="#contactME" style={{ textDecoration: "none" }}>
+            <Button size="lg" variant="secondary">
+              Request
+            </Button>
+          </a>
         </Card.Body>
         <Card.Footer>
           Updated Feb. 9<sup>th</sup>, 2024

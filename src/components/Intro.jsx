@@ -7,13 +7,18 @@ const Intro = () => {
   return (
     <div id="home">
       <Card style={{ fontSize: "100px", marginBottom: "50px", border: "none" }}>
-        <Card.Img style={{ marginTop: "230px" }} />
-        <source
-          src-set={bannerMobile}
-          alt="mobile banner"
-          media="(min-width: 800px)"
-        />
-        <img src={banner} alt="intro banner" style={{ objectFit: "none" }} />
+        <div style={{ marginTop: "230px" }} />
+        <picture>
+          <source srcSet={bannerMobile} type="image/webp" />
+          <img
+            src={banner}
+            alt="intro banner"
+            width="1584"
+            height="396"
+            fetchPriority="high"
+            style={{ objectFit: "none" }}
+          />
+        </picture>
         <Card.ImgOverlay
           alt="card container for overlay"
           style={{ color: "black", marginTop: "100px", fontSize: "30px" }}

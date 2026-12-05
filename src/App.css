@@ -2,3 +2,74 @@
   text-align: center;
   margin: 0px;
 }
+
+/* Darker button colours so text meets the WCAG AAA 7:1 contrast ratio */
+.btn.btn-primary {
+  --bs-btn-color: #fff;
+  --bs-btn-bg: #0a3f9e;
+  --bs-btn-border-color: #0a3f9e;
+  --bs-btn-hover-color: #fff;
+  --bs-btn-hover-bg: #082f78;
+  --bs-btn-hover-border-color: #082f78;
+  --bs-btn-active-color: #fff;
+  --bs-btn-active-bg: #082f78;
+  --bs-btn-active-border-color: #082f78;
+  --bs-btn-disabled-color: #fff;
+  --bs-btn-disabled-bg: #0a3f9e;
+  --bs-btn-disabled-border-color: #0a3f9e;
+}
+.btn.btn-secondary {
+  --bs-btn-color: #fff;
+  --bs-btn-bg: #454b51;
+  --bs-btn-border-color: #454b51;
+  --bs-btn-hover-color: #fff;
+  --bs-btn-hover-bg: #2f3338;
+  --bs-btn-hover-border-color: #2f3338;
+  --bs-btn-active-color: #fff;
+  --bs-btn-active-bg: #2f3338;
+  --bs-btn-active-border-color: #2f3338;
+  --bs-btn-disabled-color: #fff;
+  --bs-btn-disabled-bg: #454b51;
+  --bs-btn-disabled-border-color: #454b51;
+}
+.btn.btn-danger {
+  --bs-btn-color: #fff;
+  --bs-btn-bg: #8f1d28;
+  --bs-btn-border-color: #8f1d28;
+  --bs-btn-hover-color: #fff;
+  --bs-btn-hover-bg: #6e1620;
+  --bs-btn-hover-border-color: #6e1620;
+  --bs-btn-active-color: #fff;
+  --bs-btn-active-bg: #6e1620;
+  --bs-btn-active-border-color: #6e1620;
+  --bs-btn-disabled-color: #fff;
+  --bs-btn-disabled-bg: #8f1d28;
+  --bs-btn-disabled-border-color: #8f1d28;
+}
+.btn.btn-success {
+  --bs-btn-color: #fff;
+  --bs-btn-bg: #0b5a33;
+  --bs-btn-border-color: #0b5a33;
+  --bs-btn-hover-color: #fff;
+  --bs-btn-hover-bg: #084327;
+  --bs-btn-hover-border-color: #084327;
+  --bs-btn-active-color: #fff;
+  --bs-btn-active-bg: #084327;
+  --bs-btn-active-border-color: #084327;
+  --bs-btn-disabled-color: #fff;
+  --bs-btn-disabled-bg: #0b5a33;
+  --bs-btn-disabled-border-color: #0b5a33;
+}
+
+a:not(.btn) {
+  color: #0a3f9e;
+}
+
+/* Honeypot field: off-screen for sighted users, hidden from assistive tech */
+.hp-field {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
