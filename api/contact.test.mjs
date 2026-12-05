@@ -59,6 +59,7 @@ describe("handleContact", () => {
     const [url, init] = fetchImpl.mock.calls[0];
     expect(url).toBe("https://api.resend.com/emails");
     expect(init.headers.Authorization).toBe("Bearer re_test");
+    expect(init.signal).toBeInstanceOf(AbortSignal);
     const sent = JSON.parse(init.body);
     expect(sent).toMatchObject({
       to: ["me@example.com"],

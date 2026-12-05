@@ -90,6 +90,7 @@ export async function handleContact(
   try {
     response = await fetchImpl("https://api.resend.com/emails", {
       method: "POST",
+      signal: AbortSignal.timeout(8000),
       headers: {
         Authorization: `Bearer ${env.RESEND_API_KEY}`,
         "Content-Type": "application/json",
@@ -129,5 +130,6 @@ export default async function handler(req, res) {
   });
   for (const [key, value] of Object.entries(result.headers ?? {})) res.setHeader(key, value);
   res.setHeader("Cache-Control", "no-store");
+  res.setHeader("X-Content-Type-Options", "nosniff");
   res.status(result.status).json(result.body);
 }
