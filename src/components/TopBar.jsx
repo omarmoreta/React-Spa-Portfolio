@@ -4,19 +4,13 @@ import Container from "react-bootstrap/Container";
 import Navbar from "react-bootstrap/Navbar";
 import Button from "react-bootstrap/Button";
 import logo from "../images/OMlogo.jpg";
-import logoMobile from "../images/Omobile.webp";
 
 const TopBar = () => {
   return (
-    <Navbar collapseOnSelect bg="secondary" expand="lg" fixed="top">
+    <Navbar aria-label="Main navigation" collapseOnSelect bg="secondary" expand="lg" fixed="top">
       <Container fluid>
         <Navbar.Brand style={{ color: "white" }} href="#">
-          <source
-            src-set={logoMobile}
-            alt="mobile logo"
-            media="(min-width: 800px)"
-          />
-          <img src={logo} alt="OM logo" />
+          <img src={logo} alt="OM logo" width="40" height="40" />
         </Navbar.Brand>
         <Navbar.Toggle aria-controls="responsive-navbar-nav" />
         <Navbar.Collapse id="responsive-navbar-nav">
@@ -34,13 +28,13 @@ const TopBar = () => {
                 PROJECTS
               </Button>
             </Nav.Link>
-            <Nav.Link smooth href="#about">
+            <Nav.Link href="#about">
               {" "}
               <Button variant="secondary" size="md">
                 ABOUT
               </Button>
             </Nav.Link>
-            <Nav.Link smooth href="#contactME">
+            <Nav.Link href="#contactME">
               <Button variant="secondary" size="md">
                 CONTACT
               </Button>

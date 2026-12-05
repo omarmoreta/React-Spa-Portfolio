@@ -1,48 +1,47 @@
 import React from "react";
-import emailjs from "@emailjs/browser";
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import Button from "react-bootstrap/Button";
 import Card from "react-bootstrap/Card";
 import mobileContact from "../images/mobileContact.webp";
 import contact from "../images/contact.jpg";
 
+const Footer = React.lazy(() => import("./Footer"));
+
+const MESSAGES = {
+  sent: "Email was submitted! I will be in touch as soon as possible!",
+  error: "Sorry, your message could not be sent. Please try again later.",
+};
+
 const Contact = () => {
-  const Footer = React.lazy(() => import("./Footer"));
-
   const form = useRef();
+  const [status, setStatus] = useState("idle");
 
-  const sendEmail = (e) => {
+  const sendEmail = async (e) => {
     e.preventDefault();
+    const data = Object.fromEntries(new FormData(form.current));
+    setStatus("sending");
 
-    emailjs
-      .sendForm(
-        process.env.REACT_APP_SERVICE_ID,
-        process.env.REACT_APP_TEMPLATE_ID,
-        form.current,
-        process.env.REACT_APP_PUBLIC_KEY
-      )
-      .then(
-        (result) => {
-          console.log(result.status);
-        },
-        (error) => {
-          console.log(error.status);
-        }
-      );
-    e.target.reset();
-    alert("Email was was submitted! I will be in touch as soon as possible!");
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data),
+      });
+      if (!response.ok) throw new Error(String(response.status));
+      form.current.reset();
+      setStatus("sent");
+    } catch {
+      setStatus("error");
+    }
   };
 
   return (
     <div>
       <Card className="card" style={{ border: "none" }}>
-        <Card.Img style={{ objectFit: "scale-down" }} />
-        <source
-          src-set={mobileContact}
-          alt="mobile banner"
-          media="(min-width: 800px)"
-        />
-        <img src={contact} alt="contact banner" />
+        <picture>
+          <source srcSet={mobileContact} type="image/webp" />
+          <img src={contact} alt="contact banner" width="1200" height="420" />
+        </picture>
         <Card.ImgOverlay>
           <Card.Title>
             <h1 id="contactME">Contact Me</h1>
@@ -84,6 +83,7 @@ const Contact = () => {
               <label htmlFor="message">Message*</label>
               <br />
               <textarea
+                id="message"
                 name="message"
                 type="text"
                 placeholder="Hi there,
@@ -95,7 +95,25 @@ const Contact = () => {
                 required
               ></textarea>
               <br />
-              <Button as="input" type="submit" value="Submit" />
+              <div className="hp-field" aria-hidden="true">
+                <label htmlFor="website">Leave this field empty</label>
+                <input
+                  type="text"
+                  id="website"
+                  name="website"
+                  tabIndex={-1}
+                  autoComplete="off"
+                />
+              </div>
+              <Button
+                as="input"
+                type="submit"
+                value="Submit"
+                disabled={status === "sending"}
+              />
+              <p role="status" style={{ fontWeight: "bold" }}>
+                {MESSAGES[status] ?? ""}
+              </p>
             </form>
             <Footer />
           </div>
