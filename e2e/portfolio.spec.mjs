@@ -185,3 +185,17 @@ test("renders on a mobile viewport", async ({ page }) => {
     page.getByRole("button", { name: "Toggle navigation" })
   ).toBeVisible();
 });
+
+for (const width of [320, 390]) {
+  test(`has no horizontal overflow at ${width}px wide`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 844 });
+    await page.reload();
+    await expect(page.getByRole("heading", { name: "About Me" })).toBeVisible();
+    await page.locator("img").last().scrollIntoViewIfNeeded();
+    const { scroll, client } = await page.evaluate(() => ({
+      scroll: document.documentElement.scrollWidth,
+      client: document.documentElement.clientWidth,
+    }));
+    expect(scroll).toBeLessThanOrEqual(client);
+  });
+}

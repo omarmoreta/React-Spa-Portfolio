@@ -15,8 +15,9 @@ const Intro = () => {
             alt="intro banner"
             width="1584"
             height="396"
+            className="card-img"
             fetchPriority="high"
-            style={{ objectFit: "none" }}
+            style={{ height: "auto", objectFit: "none" }}
           />
         </picture>
         <Card.ImgOverlay
